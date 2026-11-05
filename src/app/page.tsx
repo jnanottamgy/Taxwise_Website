@@ -2,6 +2,7 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Why from "@/components/Why";
+import Corridor from "@/components/Corridor";
 import Calendar from "@/components/Calendar";
 import CalendarYear from "@/components/CalendarYear";
 import Process from "@/components/Process";
@@ -26,6 +27,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Services />
+        <Corridor />
         <Why />
         <Process />
         <Calendar today={buildDate}>

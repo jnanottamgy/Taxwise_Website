@@ -12,10 +12,22 @@ import SplitHeading from "./SplitHeading";
  * something you scroll past. It also gives the page a change of pace at the
  * point where it stops describing the practice and starts introducing it.
  *
- * Portraits are circular. The four sources were shot on four unrelated
- * backgrounds, and a circle crops tight to the face and throws away the
- * corners, which is where most of that variation lived.
+ * Portraits are circular. The sources were shot on unrelated backgrounds, and
+ * a circle crops tight to the face and throws away the corners, which is where
+ * most of that variation lived. Someone who has joined before the shoot gets a
+ * monogram in the same frame — a drawn initial is honestly "no photograph
+ * yet", where a stock silhouette pretends to be one.
+ *
+ * Three across rather than four: at five people a four-column row leaves one
+ * orphan, and five across squeezes each biography to about twenty-five
+ * characters a line.
  */
+
+/** "Shabari K J" becomes SK, "Pavan Joshi" becomes PJ. */
+function initials(name: string) {
+  const parts = name.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w));
+  return ((parts[0]?.[0] ?? "") + (parts[1]?.[0] ?? "")).toUpperCase();
+}
 export default function Team() {
   return (
     <section
@@ -38,9 +50,9 @@ export default function Team() {
           </p>
         </Reveal>
 
-        <ul className="mt-24 grid gap-x-12 gap-y-20 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-24 grid gap-x-12 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
           {team.map((member, i) => (
-            <Reveal key={member.name} delay={(i % 4) * 0.07} as="li" className="group flex flex-col">
+            <Reveal key={member.name} delay={(i % 3) * 0.07} as="li" className="group flex flex-col">
               {/* The four sources were shot on four unrelated backgrounds —
                   one outdoors in daylight, three against studio white — and in
                   a row of four that mismatch is the first thing you see. The
@@ -50,15 +62,24 @@ export default function Team() {
                   tone. It sits on the wrapper, so it scales with the portrait
                   on hover instead of sliding out from under it. */}
               <span className="relative block h-[9.5rem] w-[9.5rem] shrink-0 overflow-hidden rounded-full shadow-[0_0_0_1px_rgba(245,244,242,0.14)] transition duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045] group-hover:shadow-[0_0_0_1px_rgba(201,168,76,0.55),0_18px_50px_-20px_rgba(0,0,0,0.7)]">
-                <img
-                  src={member.photo}
-                  alt={member.name}
-                  width={448}
-                  height={448}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover"
-                />
+                {member.photo ? (
+                  <img
+                    src={member.photo}
+                    alt={member.name}
+                    width={448}
+                    height={448}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span
+                    className="ledger-ground flex h-full w-full items-center justify-center bg-ink-2 font-display text-[2.75rem] leading-none text-gold"
+                    aria-hidden="true"
+                  >
+                    {initials(member.name)}
+                  </span>
+                )}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 rounded-full"
@@ -81,8 +102,12 @@ export default function Team() {
                   four names and nothing to show for it. */}
               <p className="mt-3 font-mono text-[0.6875rem] uppercase leading-[1.6] tracking-[0.16em] text-mist sm:min-h-[2.2rem]">
                 <span className="text-gold">{member.role}</span>
-                <span aria-hidden="true"> · </span>
-                {member.credential}
+                {member.credential ? (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    {member.credential}
+                  </>
+                ) : null}
               </p>
 
               <p className="mt-6 mb-8 text-[0.9375rem] leading-[1.75] text-paper-80">

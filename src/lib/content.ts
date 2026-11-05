@@ -22,7 +22,7 @@ export const firm = {
   url: "https://twchartered.com",
   address: {
     street: "307, 1st Floor, 14th Main Road",
-    locality: "RMV Extension, Sadhashivnagar",
+    locality: "RMV Extension, Sadashivanagar",
     region: "Karnataka",
     city: "Bangalore",
     postalCode: "560080",
@@ -64,10 +64,71 @@ export const mapEmbedUrl =
 export const coordsLabel = "13.0137° N · 77.5744° E";
 
 export const location = {
-  label: "Location",
-  headline: "Where to find us.",
+  label: "Offices",
+  headline: "Bengaluru, Chennai, Singapore.",
   standfirst:
-    "Our head office is in RMV Extension, off 14th Main. Most first meetings are held here; for clients elsewhere in India or overseas, we work remotely and meet wherever is convenient.",
+    "The head office is in RMV Extension, off 14th Main, and most first meetings are held there. Chennai serves clients across Tamil Nadu by appointment, and the Singapore office at Sim Lim Towers handles work on that side of the corridor. For clients elsewhere we work remotely and meet wherever is convenient.",
+} as const;
+
+/**
+ * The India–Singapore corridor.
+ *
+ * The firm's case for the Singapore office: most clients are not choosing
+ * between the two markets, they are operating in both, and the work runs in
+ * both directions. Both lists are the firm's own, from the director-profile
+ * deck — every line is a named regime (ACRA, ODI, FEMA, DTAA, FDI, RoC), not
+ * a benefit claim, and no rate or threshold is printed so the section does not
+ * go stale when one moves.
+ */
+export const corridor = {
+  label: "Cross-border",
+  headline: "One team, on both sides of the corridor.",
+  standfirst:
+    "Most of our clients are not choosing between India and Singapore. They are operating in both. With directors and offices in each market, the structuring, the tax treatment and the ongoing compliance are handled by one team rather than handed across a border.",
+  directions: [
+    {
+      from: "India",
+      to: "Singapore",
+      lede: "Indian clients, going out",
+      items: [
+        "Singapore entity setup and ACRA registration",
+        "Holding and structuring for outbound investment",
+        "RBI / ODI and FEMA compliance",
+        "India–Singapore DTAA tax planning",
+      ],
+    },
+    {
+      from: "Singapore",
+      to: "India",
+      lede: "Singapore clients, coming in",
+      items: [
+        "India entity setup and company incorporation",
+        "FDI structuring and entry-route advisory",
+        "RBI, FEMA and RoC compliance",
+        "Transfer pricing and repatriation planning",
+      ],
+    },
+  ],
+  /**
+   * What the Singapore office handles in its own right, as distinct from the
+   * corridor work above. Kept here rather than added to `services` because
+   * that list is a three-rung ladder — compliance, then CFO advisory, then
+   * startup advisory — and a jurisdiction is not a fourth rung on it.
+   */
+  singapore: {
+    title: "In Singapore, in its own right",
+    body: "The office covers the full corporate and personal cycle for companies and individuals based in, or moving into, Singapore — not a slice of it handed back to India.",
+    items: [
+      "Corporate tax filing and planning",
+      "GST registration and filing",
+      "ACRA annual compliance and XBRL filing",
+      "Bookkeeping and management accounts",
+      "Payroll and CPF administration",
+      "Personal income tax filing with IRAS",
+      "Company incorporation and secretarial support",
+      "Fundraising and financial modelling support",
+    ],
+  },
 } as const;
 
 export const whatsappUrl = `https://wa.me/${firm.phone.replace(
@@ -77,18 +138,29 @@ export const whatsappUrl = `https://wa.me/${firm.phone.replace(
   `Hello — I'd like to arrange a consultation with ${firm.name}.`
 )}`;
 
-/** Formats +919590360434 as +91 95903 60434 */
+/**
+ * Formats +919590360434 as +91 95903 60434, and +6584083838 as +65 8408 3838.
+ *
+ * Grouping is per country, not one rule stretched over both: an eight-digit
+ * Singapore number split 5-and-3 the way an Indian mobile is reads as a typo
+ * to anyone who dials one.
+ */
 export function displayPhone(e164: string) {
-  const digits = e164.replace(/\D/g, "").slice(-10);
-  return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
+  const digits = e164.replace(/\D/g, "");
+  if (digits.startsWith("65") && digits.length === 10) {
+    const n = digits.slice(2);
+    return `+65 ${n.slice(0, 4)} ${n.slice(4)}`;
+  }
+  const n = digits.slice(-10);
+  return `+91 ${n.slice(0, 5)} ${n.slice(5)}`;
 }
 
 export const hero = {
-  eyebrow: `${firm.descriptor} · ${firm.city}`,
+  eyebrow: `${firm.descriptor} · Bangalore & Singapore`,
   headlineLead: "Where strategy",
   headlineEmphasis: "meets certainty.",
   standfirst:
-    "TaxWise is a finance and tax advisory firm headquartered in Bangalore, advising clients in India and internationally. Founders, family offices and companies retain us for end-to-end finance, tax and fundraising advisory — and for compliance that holds up under examination.",
+    "TaxWise is a finance and tax advisory firm headquartered in Bangalore, with offices in Chennai and Singapore. Founders, family offices and companies retain us for end-to-end finance, tax and fundraising advisory, for cross-border structuring between India and Singapore, and for compliance that holds up under examination.",
   primaryCta: "Arrange a consultation",
   secondaryCta: "Explore our practices",
 } as const;
@@ -245,15 +317,18 @@ export const nav: readonly NavItem[] = [
    */
   { label: "Services", href: "/#services", owns: "/services" },
   { label: "Approach", href: "/#process" },
-  { label: "Calendar", href: "/#calendar" },
   { label: "Insights", href: "/insights", owns: "/insights" },
+  { label: "Articles", href: "/articles", owns: "/articles" },
   { label: "Firm", href: "/#about" },
-  // Firm and Team are adjacent sections about the same subject, and Firm
-  // lands a reader immediately above Team. Careers is a destination people
-  // arrive looking for, so it takes the rail slot.
-  { label: "Team", href: "/#team", secondary: true },
+  { label: "Culture", href: "/culture", owns: "/culture" },
   { label: "Careers", href: "/careers", owns: "/careers" },
   { label: "Contact", href: "/#contact" },
+  // Firm and Team are adjacent sections about the same subject, and Firm
+  // lands a reader immediately above Team. The calendar is a tool rather than
+  // a destination — a reader meets it by scrolling, and it gave up its slot in
+  // the bar when Articles and Culture arrived rather than push the bar to ten.
+  { label: "Team", href: "/#team", secondary: true },
+  { label: "Calendar", href: "/#calendar", secondary: true },
 ];
 
 /** True when `pathname` is the item's route, or a page inside it. */

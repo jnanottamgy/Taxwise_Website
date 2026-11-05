@@ -1,13 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { unified } from "unified";
-import remarkParse from "remark-parse";
-import remarkGfm from "remark-gfm";
-import remarkRehype from "remark-rehype";
-import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
-import rehypeSlug from "rehype-slug";
-import rehypeStringify from "rehype-stringify";
+import { renderMarkdown, readingTime } from "./markdown";
 
 /**
  * Insights and updates.
@@ -18,8 +12,9 @@ import rehypeStringify from "rehype-stringify";
  * GitHub's own web editor without learning JSX or running anything locally.
  * Adding a post is adding one file — see `content/insights/README.md`.
  *
- * The rendered HTML is sanitised. Nothing in this pipeline should be able to
- * put a script on the page, however the file arrived in the repository.
+ * The rendered HTML is sanitised by the shared pipeline in `markdown.ts`.
+ * Nothing in it should be able to put a script on the page, however the file
+ * arrived in the repository.
  */
 
 import { categories, type Category, type Post } from "./insights-shared";
@@ -29,28 +24,6 @@ export { categories, formatDate } from "./insights-shared";
 export type { Category, Post } from "./insights-shared";
 
 const DIR = path.join(process.cwd(), "content", "insights");
-
-/**
- * GitHub's schema, plus the ids `rehype-slug` puts on headings so the
- * anchors survive sanitisation, and the alignment attributes GFM tables use.
- */
-const schema = {
-  ...defaultSchema,
-  attributes: {
-    ...defaultSchema.attributes,
-    "*": [...(defaultSchema.attributes?.["*"] ?? []), "id"],
-    th: [...(defaultSchema.attributes?.th ?? []), "align"],
-    td: [...(defaultSchema.attributes?.td ?? []), "align"],
-  },
-};
-
-const processor = unified()
-  .use(remarkParse)
-  .use(remarkGfm)
-  .use(remarkRehype)
-  .use(rehypeSlug)
-  .use(rehypeSanitize, schema)
-  .use(rehypeStringify);
 
 function assertCategory(value: unknown, file: string): Category {
   if (typeof value === "string" && (categories as readonly string[]).includes(value)) {
@@ -81,8 +54,6 @@ function readPost(file: string): Post {
     throw new Error(`content/insights/${file}: date must be YYYY-MM-DD — got ${JSON.stringify(data.date)}`);
   }
 
-  const words = content.trim().split(/\s+/).length;
-
   return {
     slug,
     title: String(data.title),
@@ -91,8 +62,8 @@ function readPost(file: string): Post {
     excerpt: String(data.excerpt),
     author: data.author ? String(data.author) : undefined,
     featured: data.featured === true,
-    readingTime: Math.max(1, Math.round(words / 200)),
-    html: String(processor.processSync(content)),
+    readingTime: readingTime(content),
+    html: renderMarkdown(content),
   };
 }
 

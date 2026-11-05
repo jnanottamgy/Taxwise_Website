@@ -2,11 +2,13 @@ import type { MetadataRoute } from "next";
 import { firm } from "@/lib/content";
 import { services } from "@/lib/services";
 import { allPosts } from "@/lib/insights";
+import { allArticles } from "@/lib/articles";
 import { roles } from "@/lib/careers";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const posts = allPosts();
+  const articles = allArticles();
 
   return [
     {
@@ -27,6 +29,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: posts[0] ? new Date(posts[0].date) : now,
       changeFrequency: "weekly" as const,
       priority: 0.7,
+    },
+    {
+      // Same reasoning as the insights index: it moves when an article lands.
+      url: `${firm.url}/articles`,
+      lastModified: articles[0] ? new Date(articles[0].date) : now,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    },
+    ...articles.map((article) => ({
+      url: `${firm.url}/articles/${article.slug}`,
+      lastModified: new Date(article.date),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
+    {
+      url: `${firm.url}/culture`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     },
     {
       url: `${firm.url}/careers`,

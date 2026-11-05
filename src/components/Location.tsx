@@ -9,6 +9,7 @@ import {
   coordsLabel,
   displayPhone,
 } from "@/lib/content";
+import { offices, headOffice } from "@/lib/offices";
 import { Section } from "./Section";
 import { Reveal } from "./Reveal";
 import SplitHeading from "./SplitHeading";
@@ -46,15 +47,6 @@ import SplitHeading from "./SplitHeading";
 const DARK_MAP =
   "invert(0.9) hue-rotate(190deg) saturate(0.65) brightness(1.35) contrast(0.82)";
 
-function Detail({ term, children }: { term: string; children: React.ReactNode }) {
-  return (
-    <div className="border-t border-paper-12 py-5">
-      <dt className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-mist">{term}</dt>
-      <dd className="mt-2.5 text-[0.9375rem] leading-[1.7] text-paper-80">{children}</dd>
-    </div>
-  );
-}
-
 export default function Location() {
   const [showMap, setShowMap] = useState(false);
   const frameRef = useRef<HTMLDivElement | null>(null);
@@ -73,7 +65,7 @@ export default function Location() {
       labelledBy="location-heading"
       aside={
         <p className="max-w-[22ch] text-sm leading-relaxed text-paper-64">
-          Off 14th Main, minutes from Sadashivanagar.
+          Three offices, one team. The map shows the head office.
         </p>
       }
     >
@@ -90,32 +82,46 @@ export default function Location() {
 
       <div className="mt-20 grid gap-x-14 gap-y-12 lg:grid-cols-[20rem_minmax(0,1fr)]">
         <Reveal>
-          <dl>
-            <Detail term="Address">
-              <address className="not-italic">
-                {firm.address.street}
-                <br />
-                {firm.address.locality}
-                <br />
-                {firm.address.city} {firm.address.postalCode}
-              </address>
-            </Detail>
-            <Detail term="Coordinates">
-              <span className="tabular">{coordsLabel}</span>
-            </Detail>
-            <Detail term="Telephone">
-              {/* A standalone value in a list, not a link inside a sentence, so
-                  the 44px minimum applies to it. The negative margin buys the
-                  height out of the row's own padding, so the number does not
-                  move. */}
-              <a
-                href={`tel:${firm.phone}`}
-                className="-my-3 inline-flex min-h-[2.75rem] items-center transition-colors duration-300 hover:text-gold-lit"
-              >
-                {displayPhone(firm.phone)}
-              </a>
-            </Detail>
-          </dl>
+          <ul>
+            {offices.map((office) => (
+              <li key={office.city} className="border-t border-paper-12 py-6 first:border-t-0 first:pt-0">
+                <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-gold">
+                  {office.kind}
+                </p>
+                <h3 className="mt-2 font-display text-[1.375rem] leading-none text-paper">
+                  {office.city}
+                </h3>
+                {office.address.length > 0 ? (
+                  <address className="mt-3 not-italic text-[0.9375rem] leading-[1.7] text-paper-80">
+                    {office.address.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </address>
+                ) : (
+                  <p className="mt-3 text-[0.9375rem] leading-[1.7] text-paper-80">{office.note}</p>
+                )}
+                {office.phone ? (
+                  /* A standalone value in a list, not a link inside a sentence,
+                     so the 44px minimum applies to it. The negative margin buys
+                     the height out of the row's own padding, so the number does
+                     not move. */
+                  <a
+                    href={`tel:${office.phone}`}
+                    className="-my-3 mt-1 inline-flex min-h-[2.75rem] items-center text-[0.9375rem] text-paper-80 transition-colors duration-300 hover:text-gold-lit"
+                  >
+                    {displayPhone(office.phone)}
+                  </a>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-6 border-t border-paper-12 pt-5 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-mist">
+            Head office coordinates
+          </p>
+          <p className="tabular mt-2 text-[0.9375rem] text-paper-80">{coordsLabel}</p>
 
           <a
             href={directionsUrl}
@@ -123,7 +129,7 @@ export default function Location() {
             rel="noopener noreferrer"
             className="btn-sheen mt-9 inline-flex items-center gap-3 rounded-full border border-paper-12 px-7 py-3.5 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-paper transition duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-gold hover:text-gold-lit"
           >
-            Get directions
+            Directions to Bengaluru
             <svg
               aria-hidden="true"
               viewBox="0 0 16 16"
@@ -137,7 +143,7 @@ export default function Location() {
           </a>
         </Reveal>
 
-        <Reveal delay={0.08}>
+        <Reveal delay={0.08} className="lg:sticky lg:top-32 lg:self-start">
           <div
             ref={frameRef}
             tabIndex={showMap ? -1 : undefined}
@@ -147,7 +153,7 @@ export default function Location() {
               <>
                 <iframe
                   src={mapEmbedUrl}
-                  title={`Map showing ${firm.name}, ${firm.address.locality}`}
+                  title={`Map showing the ${firm.name} head office, ${headOffice.city}`}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="h-full w-full"
