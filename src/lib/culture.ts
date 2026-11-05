@@ -13,11 +13,15 @@
  *
  * ADDING PHOTOGRAPHS
  * ------------------
- * 1. Drop the image into `public/culture/` — JPEG or WebP, landscape, at
- *    least 1600px on the long edge.
+ * 1. Drop the image into `public/culture/` — WebP, at least 1400px on the
+ *    long edge. Portrait and landscape both work; the wall is a masonry
+ *    layout, so nothing gets cropped to fit a grid.
  * 2. Add one entry to `gallery` below: `src` is the path under /culture,
  *    `caption` is what it is, `year` is optional.
  * 3. Commit. That is the whole process — no build step, no CMS.
+ *
+ * The first entry is the lead and runs full width, so give that slot a wide
+ * frame. Everything after it keeps its own proportions.
  *
  * `alt` is required by the type on purpose. A photograph of your own team is
  * exactly the kind of image a screen-reader user is entitled to a real
@@ -56,8 +60,70 @@ export const principles = [
   },
 ] as const;
 
+export const album = {
+  heading: "The album",
+  standfirst:
+    "Most of the practice went up to Kalasa, in the coffee country west of Chikkamagaluru — a plantation, a waterfall and a long walk up a ridge.",
+} as const;
+
 /**
- * The album. Empty until the firm supplies photographs — see the note at the
- * top of this file for how to add one.
+ * The album.
+ *
+ * Supplied by the firm as phone photographs and graded for the page: the
+ * midday highlights pulled back, contrast lifted, and the greens taken off
+ * the boil so eight frames shot at different moments sit together. Nothing is
+ * retouched beyond that.
+ *
+ * The year is the year the firm sent them. Captions describe what is in the
+ * frame and nothing more.
  */
-export const gallery: readonly Photo[] = [] as const;
+export const gallery: readonly Photo[] = [
+  {
+    src: "/culture/kalasa-team.webp",
+    alt: "The TaxWise team in matching white shirts and caps, lined up along a brick path under tall areca palms.",
+    caption: "The whole practice, in the plantation.",
+    year: "2026",
+  },
+  {
+    src: "/culture/kalasa-ridge.webp",
+    alt: "The team standing in a line along a red-earth ridge, hills and a heavy cloudbank behind them.",
+    caption: "On the ridge, with the weather coming in.",
+    year: "2026",
+  },
+  {
+    src: "/culture/kalasa-falls.webp",
+    alt: "A group sitting together on wet rock at the foot of a waterfall.",
+    caption: "The falls.",
+    year: "2026",
+  },
+  {
+    src: "/culture/kalasa-steps.webp",
+    alt: "The team crowded onto the steps of a small green and yellow building, hills visible beyond.",
+    caption: "Everyone on the steps.",
+    year: "2026",
+  },
+  {
+    src: "/culture/kalasa-ghats.webp",
+    alt: "The team on a grassy hilltop with the Western Ghats ranged behind them.",
+    caption: "The Western Ghats, from the top.",
+    year: "2026",
+  },
+  {
+    src: "/culture/kalasa-falls-group.webp",
+    alt: "Colleagues standing barefoot in the shallows at the foot of the waterfall.",
+    caption: "Into the water.",
+    year: "2026",
+  },
+  {
+    src: "/culture/kalasa-plantation-four.webp",
+    alt: "Four colleagues with their arms around each other among the areca palms.",
+    caption: "Among the areca.",
+    year: "2026",
+  },
+  {
+    src: "/culture/kalasa-plantation-two.webp",
+    alt: "Two colleagues standing together on the brick path through the plantation.",
+    caption: "On the path.",
+    year: "2026",
+  },
+] as const;
