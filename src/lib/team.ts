@@ -4,10 +4,15 @@
  * Roles and biographies for Shabari, Vinay and Akshay are taken from the
  * firm's own director-profile deck (November 2026), which is the material the
  * practice is now putting in front of the Singapore market. That deck titles
- * all three "Director", and Vinay "Managing Director, TaxWise India &
- * Singapore" — so those titles are used here in place of the bare "Partner"
- * the site carried before. It does not cover Vagdev, whose entry is unchanged,
- * and Pavan Joshi is new.
+ * all three "Director", and at the time Vinay "Managing Director, TaxWise
+ * India & Singapore" — so those titles are used here in place of the bare
+ * "Partner" the site carried before. It does not cover Vagdev, whose entry is
+ * unchanged, and Pavan Joshi was added separately.
+ *
+ * Singapore leadership changed in November 2026, on the firm's instruction:
+ * Rajesh V Honnur leads the Singapore operations, and Vinay is an adviser to
+ * the Singapore entity rather than its Managing Director. His standing in the
+ * Indian firm is untouched, which is why his role line now names both.
  *
  * Qualifications are reproduced exactly as the firm states them: "Chartered
  * Accountant" and "Associate Chartered Accountant" are not interchangeable,
@@ -48,10 +53,10 @@ export const team: readonly Member[] = [
   },
   {
     name: "Vinay Karlagere",
-    role: "Managing Director · India & Singapore",
+    role: "Managing Director, India · Advisor, Singapore",
     credential: "Associate Chartered Accountant",
     focus: "Income tax · Statutory and internal audit · Private equity",
-    bio: "Advises on income tax, audit and financial advisory, and holds a postgraduate degree in Investment and Risk Finance from the University of Westminster, London. Gained private equity exposure with J.P. Morgan on evaluation, financial analysis and compliance work. Leads the firm's expansion into Singapore.",
+    bio: "Advises on income tax, audit and financial advisory, and holds a postgraduate degree in Investment and Risk Finance from the University of Westminster, London. Gained private equity exposure with J.P. Morgan on evaluation, financial analysis and compliance work. Advises the Singapore entity on the firm's cross-border practice.",
     photo: "/team/vinay-karlagere.webp",
   },
   {
@@ -61,6 +66,16 @@ export const team: readonly Member[] = [
     focus: "Tax audit · Accounting · Company law",
     bio: "Substantial experience in taxation, audit and accounting, gained at Big Four firms and multinational corporations. Advises companies, LLPs, partnership firms, trusts and individuals on income tax, statutory and internal audit, and company law compliance.",
     photo: "/team/akshay-r-jain.webp",
+  },
+  {
+    // Title not published — the firm's wording is that he "leads the
+    // Singapore operations", so the function is named and the biography
+    // carries the rest. No qualification was supplied, so none is shown.
+    name: "Rajesh V Honnur",
+    role: "Singapore Operations",
+    focus: "Business engagement · Digital transformation · SAP · Supply chain",
+    bio: "More than twenty-five years of corporate leadership across business engagement, digital transformation, SAP and supply chain, in manufacturing, FMCG and agriculture. Ran regional payment operations for APAC and supported Centre of Excellence functions. Leads TaxWise's Singapore operations — international growth, finance transformation, corporate governance and cross-border work.",
+    photo: "/team/rajesh-v-honnur.webp",
   },
   {
     name: "Vagdev M R",

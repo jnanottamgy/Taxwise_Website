@@ -9,9 +9,9 @@ TaxWise has opened an office in Singapore, at 10 Jalan Besar, #12-11 Sim Lim
 Towers, Singapore 208787. It joins Bengaluru, which remains the head office,
 and Chennai.
 
-The office is led from the firm, not franchised out. Vinay Karlagere takes the
-role of Managing Director across India and Singapore, and the Singapore work is
-reviewed by the same people who review the Indian work.
+The office is led from the firm, not franchised out. Rajesh V Honnur leads the
+Singapore operations, Vinay Karlagere advises the Singapore entity, and the
+Singapore work is reviewed by the same people who review the Indian work.
 
 ## What we handle there
 
