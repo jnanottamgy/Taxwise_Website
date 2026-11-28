@@ -71,10 +71,14 @@ export const team: readonly Member[] = [
     // Title not published — the firm's wording is that he "leads the
     // Singapore operations", so the function is named and the biography
     // carries the rest. No qualification was supplied, so none is shown.
+    //
+    // The biography is his own approved copy, used verbatim at his request,
+    // which is why it sets a figure as "25" where the other entries spell
+    // numbers out. His wording beats the house style on his own profile.
     name: "Rajesh V Honnur",
     role: "Singapore Operations",
     focus: "Business engagement · Digital transformation · SAP · Supply chain",
-    bio: "More than twenty-five years of corporate leadership across business engagement, digital transformation, SAP and supply chain, in manufacturing, FMCG and agriculture. Ran regional payment operations for APAC and supported Centre of Excellence functions. Leads TaxWise's Singapore operations — international growth, finance transformation, corporate governance and cross-border work.",
+    bio: "Brings over 25 years of corporate leadership experience across business engagement, digital transformation, SAP implementation, and supply chain management within the manufacturing, FMCG, and agriculture sectors. Previously spearheaded regional payment operations across APAC and supported global Centre of Excellence (CoE) functions. Currently leads TaxWise's Singapore operations, driving international expansion, finance transformation, corporate governance, and cross-border advisory.",
     photo: "/team/rajesh-v-honnur.webp",
   },
   {
