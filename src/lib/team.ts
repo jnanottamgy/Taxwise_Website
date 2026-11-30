@@ -90,13 +90,14 @@ export const team: readonly Member[] = [
     photo: "/team/vagdev-mr.webp",
   },
   {
-    // No credential and no portrait published yet. Both are left out rather
-    // than guessed at; the biography describes the practice he works in,
-    // which the firm has published, and claims nothing personal beyond it.
+    // No credential published, so none is shown. The biography describes the
+    // practice he works in, which the firm has published, and claims nothing
+    // personal beyond it.
     name: "Pavan Joshi",
     role: "Investment & Risk Advisory",
     focus: "Portfolio structuring · Risk assessment · Investment analysis",
     bio: "Works across the firm's investment and risk advisory practice — structuring holdings toward steady, income-oriented returns, reviewing existing portfolios for risk concentration and tax efficiency, and the financial analysis behind an investment decision.",
+    photo: "/team/pavan-joshi.webp",
   },
 ] as const;
 
